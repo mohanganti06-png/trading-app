@@ -1,0 +1,10 @@
+{
+  "name": "TradeMind",
+  "short_name": "TradeMind",
+  "description": "Trading discipline and mindset journal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070d1a",
+  "theme_color": "#070d1a"
+}

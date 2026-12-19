@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070d1a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>TradeMind — Trading Discipline &amp; Mindset Journal</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.75" opacity="0.35" />
+            <path d="M7.5 13.5C9 10.5 10.5 9 12 9C13.5 9 15 10.5 16.5 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="12" cy="15.5" r="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">TradeMind</span>
+          <span class="brand-tag">Mindset &amp; Discipline</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist" aria-label="Sections">
+        <button class="nav-item active" data-view="dashboard" role="tab" aria-selected="true">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-view="checkin" role="tab" aria-selected="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>Pre-Trade Check-In</span>
+        </button>
+
+        <button class="nav-item" data-view="journal" role="tab" aria-selected="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <path d="M8 7h8M8 11h6" />
+          </svg>
+          <span>Trade Journal</span>
+        </button>
+
+        <button class="nav-item" data-view="insights" role="tab" aria-selected="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V10" />
+            <path d="M18 20V4" />
+            <path d="M6 20v-4" />
+          </svg>
+          <span>Mindset Insights</span>
+        </button>
+
+        <button class="nav-item" data-view="assistant" role="tab" aria-selected="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <path d="M8 10h.01M12 10h.01M16 10h.01" />
+          </svg>
+          <span>AI Mindset Assistant</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="session-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Local Demo · Saved in Browser</span>
+        </div>
+        <p class="disclaimer-note">
+          Reflective mindset &amp; journaling tool only. Not financial advice, signals, or broker execution.
+        </p>
+        <div class="demo-controls">
+          <button type="button" class="btn-ghost-sm" id="resetDemoBtn" title="Restore sample data">Reset Demo Data</button>
+          <button type="button" class="btn-ghost-sm danger" id="clearAllBtn" title="Test empty states">Clear Data</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <span class="brand-mark-sm" aria-hidden="true"></span>
+            <span class="brand-name-sm">TradeMind</span>
+          </div>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">A calm view of your mindset, rules, and daily discipline.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="date-badge" id="todayDateLabel"></span>
+          <button type="button" class="btn btn-primary" id="quickCheckinBtn">
+            <span>Pre-Trade Check-In</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- 1. DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard" aria-labelledby="pageTitle">
+          <div class="dashboard-grid">
+            <!-- Today's Mindset Check-in -->
+            <article class="card card-mindset">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Today's Mindset</span>
+                  <h2 class="card-title">Emotional Readiness</h2>
+                </div>
+                <span class="status-badge" id="mindsetStatusBadge">Balanced</span>
+              </div>
+              <div id="dashboardMindsetBody" class="mindset-body"></div>
+              <div class="card-footer-actions">
+                <button type="button" class="btn btn-secondary" data-goto="checkin">Update Check-In</button>
+                <div class="quick-mood-row" aria-label="Quick mood tag">
+                  <span class="muted-label">Quick mood:</span>
+                  <button type="button" class="chip-btn" data-quick-mood="Calm">Calm</button>
+                  <button type="button" class="chip-btn" data-quick-mood="Focused">Focused</button>
+                  <button type="button" class="chip-btn" data-quick-mood="Tired">Tired</button>
+                  <button type="button" class="chip-btn" data-quick-mood="Restless">Restless</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Daily Discipline Score -->
+            <article class="card card-score">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Process Score</span>
+                  <h2 class="card-title">Daily Discipline</h2>
+                </div>
+                <span class="muted-label" id="scoreContextLabel">Today</span>
+              </div>
+              <div class="score-layout">
+                <div class="score-ring-wrap" aria-label="Daily discipline score">
+                  <svg class="score-ring" viewBox="0 0 120 120">
+                    <circle class="score-ring-bg" cx="60" cy="60" r="50" />
+                    <circle class="score-ring-fill" id="disciplineRingFill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+                  </svg>
+                  <div class="score-ring-center">
+                    <span class="score-number" id="disciplineScoreValue">--</span>
+                    <span class="score-unit">/ 100</span>
+                  </div>
+                </div>
+                <div class="score-breakdown" id="disciplineBreakdown"></div>
+              </div>
+            </article>
+
+            <!-- Weekly Mood & Discipline Chart -->
+            <article class="card card-chart span-2">
+              <div class="card-header chart-header">
+                <div>
+                  <span class="eyebrow">7-Day Rhythm</span>
+                  <h2 class="card-title">Weekly Discipline &amp; Calm Trend</h2>
+                </div>
+                <div class="segmented-control" role="group" aria-label="Chart metric">
+                  <button type="button" class="seg-btn active" data-chart-mode="discipline">Discipline</button>
+                  <button type="button" class="seg-btn" data-chart-mode="calm">Calmness</button>
+                </div>
+              </div>
+              <div class="chart-container" id="weeklyChartContainer"></div>
+            </article>
+
+            <!-- Current Trading Rules -->
+            <article class="card card-rules">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Guardrails</span>
+                  <h2 class="card-title">Current Trading Rules</h2>
+                </div>
+                <span class="count-pill" id="rulesProgressPill">0 / 0 kept</span>
+              </div>
+              <p class="card-desc">Tap a rule to mark it honored for today's session.</p>
+              <ul class="rules-list" id="dashboardRulesList"></ul>
+              <form class="inline-add-form" id="addRuleForm">
+                <input type="text" id="newRuleInput" placeholder="Add a personal guardrail (e.g., Max 2 trades/day)" maxlength="80" aria-label="New trading rule" />
+                <button type="submit" class="btn btn-secondary">Add</button>
+              </form>
+            </article>
+
+            <!-- Recent Journal Entries -->
+            <article class="card card-recent">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Self-Observation</span>
+                  <h2 class="card-title">Recent Journal Entries</h2>
+                </div>
+                <button type="button" class="link-btn" data-goto="journal">View all &rarr;</button>
+              </div>
+              <div id="recentJournalList" class="recent-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. PRE-TRADE CHECK-IN VIEW -->
+        <section class="view" id="view-checkin" aria-label="Pre-Trade Check-In">
+          <div class="checkin-layout">
+            <div class="card checkin-form-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Pause Before Action</span>
+                  <h2 class="card-title">Pre-Trade Mindset Check-In</h2>
+                </div>
+                <span class="muted-label">Takes ~30 seconds</span>
+              </div>
+              <p class="card-desc">
+                Check in with your state before looking for entries. Awareness protects your capital and your peace of mind.
+              </p>
+
+              <form id="preTradeForm" class="stack-lg">
+                <!-- Sliders -->
+                <div class="sliders-group">
+                  <div class="slider-field">
+                    <div class="slider-top">
+                      <label for="emotionalStateInput">Emotional State <span class="hint-text">(1 = agitated / reactive, 10 = calm / grounded)</span></label>
+                      <span class="slider-value" id="emotionalStateVal">7 / 10</span>
+                    </div>
+                    <input type="range" id="emotionalStateInput" min="1" max="10" value="7" />
+                    <div class="slider-scale">
+                      <span>Reactive</span>
+                      <span>Neutral</span>
+                      <span>Grounded</span>
+                    </div>
+                  </div>
+
+                  <div class="slider-field">
+                    <div class="slider-top">
+                      <label for="focusInput">Mental Focus <span class="hint-text">(1 = distracted / tired, 10 = clear / present)</span></label>
+                      <span class="slider-value" id="focusVal">8 / 10</span>
+                    </div>
+                    <input type="range" id="focusInput" min="1" max="10" value="8" />
+                    <div class="slider-scale">
+                      <span>Distracted</span>
+                      <span>Steady</span>
+                      <span>Sharp</span>
+                    </div>
+                  </div>
+
+                  <div class="slider-field">
+                    <div class="slider-top">
+                      <label for="confidenceInput">Calm Confidence <span class="hint-text">(1 = doubtful or forced, 10 = detached &amp; trusting plan)</span></label>
+                      <span class="slider-value" id="confidenceVal">7 / 10</span>
+                    </div>
+                    <input type="range" id="confidenceInput" min="1" max="10" value="7" />
+                    <div class="slider-scale">
+                      <span>Uncertain</span>
+                      <span>Composed</span>
+                      <span>Trusting Plan</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Required Checklist -->
+                <div class="checklist-section">
+                  <h3 class="section-label">Process Checklist</h3>
+                  <div class="checklist-grid">
+                    <label class="check-card">
+                      <input type="checkbox" class="checkin-checkbox" name="clearSetup" checked />
+                      <span class="check-box-ui" aria-hidden="true"></span>
+                      <span class="check-text">
+                        <strong>I have a clear setup</strong>
+                        <small>My criteria are visible on the chart — I am not forcing a trade.</small>
+                      </span>
+                    </label>
+
+                    <label class="check-card">
+                      <input type="checkbox" class="checkin-checkbox" name="knowRisk" checked />
+                      <span class="check-box-ui" aria-hidden="true"></span>
+                      <span class="check-text">
+                        <strong>I know my risk</strong>
+                        <small>My invalidation point and position size are defined and comfortable.</small>
+                      </span>
+                    </label>
+
+                    <label class="check-card">
+                      <input type="checkbox" class="checkin-checkbox" name="followingPlan" checked />
+                      <span class="check-box-ui" aria-hidden="true"></span>
+                      <span class="check-text">
+                        <strong>I am following my plan</strong>
+                        <small>This aligns with my written playbook and session boundaries.</small>
+                      </span>
+                    </label>
+
+                    <label class="check-card">
+                      <input type="checkbox" class="checkin-checkbox" name="notRecovering" checked />
+                      <span class="check-box-ui" aria-hidden="true"></span>
+                      <span class="check-text">
+                        <strong>I am not trading to recover losses</strong>
+                        <small>I accept previous outcomes and am approaching this moment fresh.</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="checkinNoteInput">Brief Intention (optional)</label>
+                  <input type="text" id="checkinNoteInput" placeholder="e.g., Wait for clean confirmation and respect my stop." maxlength="140" />
+                </div>
+
+                <div class="form-actions-row">
+                  <button type="submit" class="btn btn-primary">Save Check-In</button>
+                  <span class="save-feedback" id="checkinSaveFeedback" role="status" aria-live="polite"></span>
+                </div>
+              </form>
+            </div>
+
+            <!-- Live Readiness / Gentle Pause Reminder Panel -->
+            <div class="checkin-side">
+              <article class="card readiness-card" id="readinessCard">
+                <div class="readiness-icon" id="readinessIcon" aria-hidden="true"></div>
+                <span class="eyebrow" id="readinessEyebrow">Live Assessment</span>
+                <h3 class="readiness-title" id="readinessTitle">Steady &amp; Aligned</h3>
+                <p class="readiness-copy" id="readinessCopy"></p>
+
+                <div class="breath-widget" id="breathWidget" hidden>
+                  <div class="breath-circle" id="breathCircle">
+                    <span id="breathPrompt">Breathe</span>
+                  </div>
+                  <div class="breath-meta">
+                    <p class="breath-guide">Try a 60-second reset before looking at charts again.</p>
+                    <button type="button" class="btn btn-secondary" id="toggleBreathBtn">Start 4-4-4 Breath</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card checkin-history-card">
+                <div class="card-header">
+                  <div>
+                    <span class="eyebrow">Recent Check-Ins</span>
+                    <h3 class="card-title">Today &amp; Prior Sessions</h3>
+                  </div>
+                </div>
+                <div id="checkinHistoryList" class="checkin-history-list"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. TRADE JOURNAL VIEW -->
+        <section class="view" id="view-journal" aria-label="Trade Journal">
+          <div class="journal-layout">
+            <!-- Add Trade Entry Form -->
+            <article class="card journal-form-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Reflective Log</span>
+                  <h2 class="card-title">Log a Trade Reflection</h2>
+                </div>
+              </div>
+              <p class="card-desc">Focus on decision quality and emotional patterns rather than outcome alone.</p>
+
+              <form id="journalForm" class="stack-md">
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="tradeDateInput">Date</label>
+                    <input type="date" id="tradeDateInput" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="tradeMarketInput">Market / Ticker</label>
+                    <input type="text" id="tradeMarketInput" placeholder="e.g., NQ Futures, EUR/USD, AAPL" required maxlength="32" />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="tradeResultInput">Outcome</label>
+                    <select id="tradeResultInput" required>
+                      <option value="Win">Win</option>
+                      <option value="Loss">Loss</option>
+                      <option value="Breakeven">Breakeven</option>
+                      <option value="No Trade / Passed">No Trade / Passed</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="followedPlanInput">Followed Plan?</label>
+                    <select id="followedPlanInput" required>
+                      <option value="Yes">Yes — Fully</option>
+                      <option value="Mostly">Mostly — Minor deviation</option>
+                      <option value="No">No — Broke rules</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="emotionBeforeInput">Emotion Before</label>
+                    <select id="emotionBeforeInput" required>
+                      <option value="Calm">Calm</option>
+                      <option value="Focused">Focused</option>
+                      <option value="Patient">Patient</option>
+                      <option value="Anxious">Anxious</option>
+                      <option value="FOMO">FOMO</option>
+                      <option value="Impatient">Impatient</option>
+                      <option value="Frustrated">Frustrated</option>
+                      <option value="Overconfident">Overconfident</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="emotionAfterInput">Emotion After</label>
+                    <select id="emotionAfterInput" required>
+                      <option value="Grounded">Grounded</option>
+                      <option value="Satisfied">Satisfied</option>
+                      <option value="Relieved">Relieved</option>
+                      <option value="Neutral">Neutral</option>
+                      <option value="Frustrated">Frustrated</option>
+                      <option value="Regretful">Regretful</option>
+                      <option value="Euphoric">Euphoric</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="reflectionInput">Short Reflection</label>
+                  <textarea id="reflectionInput" rows="3" placeholder="What went well in your process? What did you notice emotionally?" required maxlength="360"></textarea>
+                </div>
+
+                <div class="form-actions-row">
+                  <button type="submit" class="btn btn-primary">Save Journal Entry</button>
+                  <span class="save-feedback" id="journalSaveFeedback" role="status" aria-live="polite"></span>
+                </div>
+              </form>
+            </article>
+
+            <!-- Journal Entries List -->
+            <div class="journal-list-panel">
+              <div class="card journal-toolbar">
+                <div class="toolbar-search">
+                  <input type="search" id="journalSearchInput" placeholder="Search market, emotion, or reflection..." aria-label="Search journal entries" />
+                </div>
+                <div class="toolbar-filters">
+                  <select id="journalPlanFilter" aria-label="Filter by plan adherence">
+                    <option value="all">All Plan Adherence</option>
+                    <option value="Yes">Followed Plan (Yes)</option>
+                    <option value="Mostly">Mostly</option>
+                    <option value="No">Off-Plan (No)</option>
+                  </select>
+                  <span class="count-pill" id="journalCountPill">0 entries</span>
+                </div>
+              </div>
+
+              <div id="journalEntriesContainer" class="journal-entries"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. MINDSET INSIGHTS VIEW -->
+        <section class="view" id="view-insights" aria-label="Mindset Insights">
+          <div id="insightsContent"></div>
+        </section>
+
+        <!-- 5. AI MINDSET ASSISTANT VIEW -->
+        <section class="view" id="view-assistant" aria-label="AI Mindset Assistant">
+          <div class="assistant-layout">
+            <article class="card chat-card">
+              <div class="card-header chat-card-header">
+                <div class="chat-title-row">
+                  <div>
+                    <span class="eyebrow">Scripted Demo Coach</span>
+                    <div class="chat-heading-wrap">
+                      <h2 class="card-title">AI Mindset Assistant</h2>
+                      <span class="status-badge">Demo Assistant</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="btn-ghost-sm" id="resetChatBtn" style="flex:0 0 auto;">Reset Chat</button>
+              </div>
+
+              <div class="assistant-notice" role="note">
+                <strong>Reflection Demo Only:</strong> Scripted responses for emotional awareness and trading discipline — not financial advice, buy/sell signals, price forecasts, or position sizing.
+              </div>
+
+              <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+              <div class="chat-suggestions" aria-label="Suggested reflection prompts">
+                <button type="button" class="chip-btn" data-chat-prompt="Help me reflect on my last trade">Reflect on my last trade</button>
+                <button type="button" class="chip-btn" data-chat-prompt="I feel FOMO right now">I feel FOMO right now</button>
+                <button type="button" class="chip-btn" data-chat-prompt="Check my trading rules">Check my rules</button>
+                <button type="button" class="chip-btn" data-chat-prompt="I just took a loss and feel frustrated">Just took a loss</button>
+                <button type="button" class="chip-btn" data-chat-prompt="Should I buy right now?">Test boundary: "Should I buy?"</button>
+              </div>
+
+              <form class="chat-composer" id="assistantForm">
+                <input type="text" id="assistantInput" placeholder="Share what you're feeling or ask for a post-trade reflection..." maxlength="280" autocomplete="off" aria-label="Message to AI Mindset Assistant" />
+                <button type="submit" class="btn btn-primary">Send</button>
+              </form>
+            </article>
+
+            <div class="assistant-side">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <span class="eyebrow">Guided Exercises</span>
+                    <h3 class="card-title">Start a Reflection</h3>
+                  </div>
+                </div>
+                <p class="card-desc">Choose a structured prompt to pause and examine your habits.</p>
+                <div class="guided-list">
+                  <button type="button" class="guided-btn" data-guided-flow="debrief">
+                    <strong>Post-Trade Debrief</strong>
+                    <span>Walk through what you felt before, during, and whether you followed your plan.</span>
+                  </button>
+                  <button type="button" class="guided-btn" data-guided-flow="urge">
+                    <strong>Pause an Impulsive Urge</strong>
+                    <span>Slow down when FOMO, boredom, or urgency shows up.</span>
+                  </button>
+                  <button type="button" class="guided-btn" data-guided-flow="rules">
+                    <strong>Rule Alignment Check</strong>
+                    <span>Reflect on today's trading rules and what supports consistency.</span>
+                  </button>
+                  <button type="button" class="guided-btn" data-guided-flow="recovery">
+                    <strong>Reset After a Loss</strong>
+                    <span>Separate a single outcome from your self-worth and process.</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="card guardrail-card">
+                <div class="card-header">
+                  <div>
+                    <span class="eyebrow">Boundaries</span>
+                    <h3 class="card-title">How This Demo Works</h3>
+                  </div>
+                </div>
+                <ul class="guardrail-list">
+                  <li><strong>Helps with:</strong> emotional check-ins, spotting FOMO or tilt, reviewing trading rules, and post-trade reflection.</li>
+                  <li><strong>Never provides:</strong> buy/sell signals, price predictions, trade recommendations, or investment amounts.</li>
+                  <li><strong>Offline &amp; Private:</strong> scripted locally in your browser with no external AI API key required.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mobile-only demo utility footer -->
+        <footer class="mobile-demo-bar" aria-label="Mobile Demo Controls">
+          <p class="disclaimer-note">
+            Reflective mindset &amp; journaling tool only · Saved locally in your browser · Not financial advice.
+          </p>
+          <div class="demo-controls">
+            <button type="button" class="btn-ghost-sm" data-demo-action="reset">Reset Demo Data</button>
+            <button type="button" class="btn-ghost-sm danger" data-demo-action="clear">Clear Data</button>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <button class="mobile-nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /></svg>
+        <span>Home</span>
+      </button>
+      <button class="mobile-nav-item" data-view="checkin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+        <span>Check-In</span>
+      </button>
+      <button class="mobile-nav-item" data-view="journal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+        <span>Journal</span>
+      </button>
+      <button class="mobile-nav-item" data-view="insights">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20V10" /><path d="M18 20V4" /><path d="M6 20v-4" /></svg>
+        <span>Insights</span>
+      </button>
+      <button class="mobile-nav-item" data-view="assistant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+        <span>Coach</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
